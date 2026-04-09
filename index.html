@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>다온랩 · Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0F1C;
+      color: #fff;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Top accent line */
+    .top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #22D3EE 40%, #6366F1 70%, transparent 100%);
+    }
+
+    /* Background glows */
+    .bg-glow-1 {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(ellipse 80% 80% at center, rgba(34, 211, 238, 0.094), transparent);
+      pointer-events: none;
+    }
+
+    .bg-glow-2 {
+      position: absolute;
+      top: 300px;
+      right: 0;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse 80% 80% at center, rgba(99, 102, 241, 0.082), transparent);
+      pointer-events: none;
+    }
+
+    /* Grid overlay */
+    .grid-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.04;
+      background: linear-gradient(180deg, #fff 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Main content */
+    .main-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      max-width: 800px;
+      width: 100%;
+      padding: 0 24px;
+    }
+
+    .top-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1E293B;
+      border-radius: 100px;
+      padding: 8px 20px;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22D3EE;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .badge .text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #22D3EE;
+      letter-spacing: 2px;
+    }
+
+    /* Logo area */
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .company-name-ko {
+      font-size: 96px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -2px;
+      line-height: 1.1;
+    }
+
+    .company-name-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: #64748B;
+      letter-spacing: 8px;
+    }
+
+    /* Divider */
+    .divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #22D3EE 50%, transparent 100%);
+    }
+
+    /* Tagline */
+    .tagline-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .tagline-ko {
+      font-size: 20px;
+      color: #94A3B8;
+      text-align: center;
+    }
+
+    .tagline-en {
+      font-size: 14px;
+      color: #475569;
+      text-align: center;
+    }
+
+    /* Footer */
+    .footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 60px;
+    }
+
+    .footer-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .footer-copyright {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .company-name-ko {
+        font-size: 56px;
+      }
+
+      .footer {
+        padding: 16px 24px;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .company-name-ko {
+        font-size: 44px;
+      }
+
+      .company-name-en {
+        font-size: 12px;
+        letter-spacing: 4px;
+      }
+
+      .tagline-ko {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Top accent line -->
+    <div class="top-accent"></div>
+
+    <!-- Background effects -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Main content -->
+    <div class="main-content">
+      <div class="top-section">
+        <div class="badge">
+          <span class="dot"></span>
+          <span class="text">준비 중 · COMING SOON</span>
+        </div>
+
+        <div class="logo-area">
+          <h1 class="company-name-ko">다온랩</h1>
+          <p class="company-name-en">DAON LAB</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="tagline-section">
+        <p class="tagline-ko">새로운 시작을 준비하고 있습니다</p>
+        <p class="tagline-en">We are building something great. Stay tuned.</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-domain">daonlab.kr</span>
+      <span class="footer-copyright">© 2025 다온랩. All rights reserved.</span>
+    </footer>
+  </div>
+</body>
+</html>
