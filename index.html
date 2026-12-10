@@ -3,274 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>다온랩 · Coming Soon</title>
+  <title>주식회사 다온랩 · Daon Lab Co., Ltd.</title>
+  <meta name="description" content="주식회사 다온랩(Daon Lab Co., Ltd.) — 소프트웨어 개발, IT 컨설팅, 플랫폼 운영">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       background: #0A0F1C;
-      color: #fff;
-      min-height: 100vh;
-      overflow: hidden;
-    }
-
-    .page {
+      color: #E2E8F0;
+      line-height: 1.6;
       position: relative;
-      width: 100%;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    /* Top accent line */
+    a { color: #22D3EE; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
     .top-accent {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
+      position: absolute; top: 0; left: 0; width: 100%; height: 2px;
       background: linear-gradient(90deg, transparent 0%, #22D3EE 40%, #6366F1 70%, transparent 100%);
     }
 
-    /* Background glows */
     .bg-glow-1 {
-      position: absolute;
-      top: 50px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 800px; max-width: 100%; height: 800px;
       background: radial-gradient(ellipse 80% 80% at center, rgba(34, 211, 238, 0.094), transparent);
       pointer-events: none;
     }
 
-    .bg-glow-2 {
-      position: absolute;
-      top: 300px;
-      right: 0;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(ellipse 80% 80% at center, rgba(99, 102, 241, 0.082), transparent);
-      pointer-events: none;
+    .wrap { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      min-height: 70vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 24px; text-align: center; padding: 96px 0 64px;
     }
 
-    /* Grid overlay */
-    .grid-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.04;
-      background: linear-gradient(180deg, #fff 0%, transparent 100%);
-      pointer-events: none;
-    }
-
-    /* Main content */
-    .main-content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 48px;
-      max-width: 800px;
-      width: 100%;
-      padding: 0 24px;
-    }
-
-    .top-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      width: 100%;
-    }
-
-    /* Badge */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1E293B;
-      border-radius: 100px;
-      padding: 8px 20px;
-    }
-
-    .badge .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22D3EE;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .badge .text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: #22D3EE;
-      letter-spacing: 2px;
-    }
-
-    /* Logo area */
-    .logo-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
-    }
-
-    .company-name-ko {
-      font-size: 96px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -2px;
-      line-height: 1.1;
-    }
+    .company-name-ko { font-size: 96px; font-weight: 700; color: #fff; letter-spacing: -2px; line-height: 1.1; }
 
     .company-name-en {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 500;
-      color: #64748B;
-      letter-spacing: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500;
+      color: #64748B; letter-spacing: 8px;
     }
 
-    /* Divider */
-    .divider {
-      width: 120px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, #22D3EE 50%, transparent 100%);
+    .divider { width: 120px; height: 1px; background: linear-gradient(90deg, transparent 0%, #22D3EE 50%, transparent 100%); }
+
+    .tagline-ko { font-size: 20px; color: #94A3B8; }
+    .tagline-en { font-size: 14px; color: #64748B; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid #1E293B; }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      color: #22D3EE; letter-spacing: 2px; margin-bottom: 8px;
     }
 
-    /* Tagline */
-    .tagline-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
+    h2 { font-size: 28px; color: #fff; margin-bottom: 24px; }
 
-    .tagline-ko {
-      font-size: 20px;
-      color: #94A3B8;
-      text-align: center;
-    }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 
-    .tagline-en {
-      font-size: 14px;
-      color: #475569;
-      text-align: center;
-    }
+    .card { background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 24px; }
+    .card h3 { font-size: 17px; color: #fff; margin-bottom: 4px; }
+    .card .en { font-size: 13px; color: #64748B; margin-bottom: 12px; }
+    .card p { font-size: 14px; color: #94A3B8; }
+
+    .info { display: grid; grid-template-columns: 200px 1fr; }
+    .info dt, .info dd { padding: 14px 0; border-bottom: 1px solid #1E293B; }
+    .info dt { color: #94A3B8; font-size: 14px; }
+    .info dt span { display: block; font-size: 12px; color: #64748B; }
+    .info dd { color: #fff; }
+    .info dd span { display: block; font-size: 14px; color: #94A3B8; }
 
     /* Footer */
-    .footer {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 60px;
-    }
+    footer { border-top: 1px solid #1E293B; padding: 32px 0 48px; font-size: 12px; color: #64748B; }
+    footer p { margin-bottom: 4px; }
+    .footer-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .footer-links a { color: #94A3B8; font-weight: 500; }
 
-    .footer-domain {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 500;
-      color: #475569;
-    }
-
-    .footer-copyright {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: #334155;
-    }
-
-    /* Responsive */
     @media (max-width: 768px) {
-      .company-name-ko {
-        font-size: 56px;
-      }
-
-      .footer {
-        padding: 16px 24px;
-        flex-direction: column;
-        gap: 8px;
-      }
+      .company-name-ko { font-size: 56px; }
+      .info { grid-template-columns: 1fr; }
+      .info dt { border-bottom: none; padding-bottom: 0; }
     }
 
     @media (max-width: 480px) {
-      .company-name-ko {
-        font-size: 44px;
-      }
-
-      .company-name-en {
-        font-size: 12px;
-        letter-spacing: 4px;
-      }
-
-      .tagline-ko {
-        font-size: 16px;
-      }
+      .company-name-ko { font-size: 44px; }
+      .company-name-en { font-size: 12px; letter-spacing: 4px; }
+      .tagline-ko { font-size: 16px; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <!-- Top accent line -->
-    <div class="top-accent"></div>
+  <div class="top-accent"></div>
+  <div class="bg-glow-1"></div>
 
-    <!-- Background effects -->
-    <div class="bg-glow-1"></div>
-    <div class="bg-glow-2"></div>
-    <div class="grid-overlay"></div>
-
-    <!-- Main content -->
-    <div class="main-content">
-      <div class="top-section">
-        <div class="badge">
-          <span class="dot"></span>
-          <span class="text">준비 중 · COMING SOON</span>
-        </div>
-
-        <div class="logo-area">
-          <h1 class="company-name-ko">다온랩</h1>
-          <p class="company-name-en">DAON LAB</p>
-        </div>
-      </div>
-
+  <div class="wrap">
+    <header class="hero">
+      <h1 class="company-name-ko">다온랩</h1>
+      <p class="company-name-en">DAON LAB CO., LTD.</p>
       <div class="divider"></div>
+      <p class="tagline-ko">소프트웨어로 더 나은 일상을 만듭니다</p>
+      <p class="tagline-en">Building software that makes everyday life better.</p>
+    </header>
 
-      <div class="tagline-section">
-        <p class="tagline-ko">새로운 시작을 준비하고 있습니다</p>
-        <p class="tagline-en">We are building something great. Stay tuned.</p>
+    <section id="business">
+      <p class="section-label">BUSINESS</p>
+      <h2>사업 소개</h2>
+      <div class="services">
+        <div class="card">
+          <h3>소프트웨어 개발</h3>
+          <p class="en">Software Development</p>
+          <p>모바일 앱, 웹 서비스 등 응용 소프트웨어를 기획·개발하고 공급합니다.</p>
+        </div>
+        <div class="card">
+          <h3>IT 컨설팅</h3>
+          <p class="en">IT Consulting</p>
+          <p>컴퓨터 시스템 통합 자문 및 구축 서비스를 제공합니다.</p>
+        </div>
+        <div class="card">
+          <h3>플랫폼 운영</h3>
+          <p class="en">Platform Operation</p>
+          <p>자체 디지털 플랫폼과 온라인 서비스를 운영합니다.</p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <span class="footer-domain">daonlab.kr</span>
-      <span class="footer-copyright">© 2025 다온랩. All rights reserved.</span>
+    <section id="company">
+      <p class="section-label">COMPANY</p>
+      <h2>회사 정보</h2>
+      <dl class="info">
+        <dt>법인명<span>Company Name</span></dt>
+        <dd>주식회사 다온랩<span>Daon Lab Co., Ltd.</span></dd>
+
+        <dt>대표자<span>CEO</span></dt>
+        <dd>박규식</dd>
+
+        <dt>사업자등록번호<span>Business Registration No.</span></dt>
+        <dd>286-87-03811</dd>
+
+        <dt>법인등록번호<span>Corporate Registration No.</span></dt>
+        <dd>110111-0955916</dd>
+
+        <dt>설립일<span>Established</span></dt>
+        <dd>2026년 4월 16일<span>April 16, 2026</span></dd>
+
+        <dt>주소<span>Address</span></dt>
+        <dd>서울특별시 송파구 오금로 111, 901-2-20 (방이동, 세기빌딩)<span>901-2-20, Segi Building, 111 Ogeum-ro, Songpa-gu, Seoul, Republic of Korea</span></dd>
+
+        <dt>이메일<span>Email</span></dt>
+        <dd><a href="mailto:help@daonlab.co.kr">help@daonlab.co.kr</a></dd>
+      </dl>
+    </section>
+
+    <footer>
+      <p>주식회사 다온랩 (Daon Lab Co., Ltd.) · 대표 박규식 · 사업자등록번호 286-87-03811</p>
+      <p>서울특별시 송파구 오금로 111, 901-2-20 (방이동, 세기빌딩) · help@daonlab.co.kr</p>
+      <div class="footer-links">
+        <a href="privacy.html">개인정보처리방침 (Privacy Policy)</a>
+        <span>daonlab.co.kr</span>
+      </div>
+      <p style="margin-top: 16px;">© 2026 Daon Lab Co., Ltd. All rights reserved.</p>
     </footer>
   </div>
 </body>
